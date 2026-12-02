@@ -53,6 +53,7 @@ func _on_dron_tocado(cuerpo: Node2D) -> void:
 		return
 	muerto = true
 	cuerpo.set_physics_process(false)
+	$Jugador.hide()
 	$Estado.text = "Un dron te ha destruido. Reiniciando..."
 	await get_tree().create_timer(1.0).timeout
 	get_tree().reload_current_scene()
