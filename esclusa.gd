@@ -3,10 +3,14 @@ extends Node2D
 var activaciones: int = 0
 var baterias: int = 0
 var terminado: bool = false
+var muerto: bool = false
 
 func _ready() -> void:
 	for bateria: Area2D in [$BateriaA, $BateriaB]:
 		bateria.body_entered.connect(_recoger_bateria.bind(bateria))
+		
+	for dron: CharacterBody2D in [$Dron, $Dron2, $Dron3, $Dron4]:
+		dron.jugador_tocado.connect(_on_dron_tocado)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("reiniciar"):
@@ -42,3 +46,13 @@ func _on_salida_body_entered(_cuerpo: Node2D) -> void:
 
 func _actualizar_marcador() -> void:
 	$Marcador.text = "Baterías %d/2     ·     Activaciones %d" % [baterias, activaciones]
+	
+	
+func _on_dron_tocado(cuerpo: Node2D) -> void:
+	if muerto or terminado:
+		return
+	muerto = true
+	cuerpo.set_physics_process(false)
+	$Estado.text = "Un dron te ha destruido. Reiniciando..."
+	await get_tree().create_timer(1.0).timeout
+	get_tree().reload_current_scene()

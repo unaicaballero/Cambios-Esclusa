@@ -207,6 +207,48 @@ shape = SubResource("Dron")
 color = Color(0.92, 0.53, 0.75, 1)
 polygon = PackedVector2Array(-14, -12, 14, -12, 14, 12, -14, 12)
 
+[node name="Dron2" type="CharacterBody2D" parent="." unique_id=1527051860]
+position = Vector2(525, 174)
+collision_layer = 4
+script = ExtResource("3")
+
+[node name="Forma" type="CollisionShape2D" parent="Dron2" unique_id=232365698]
+position = Vector2(-378, 6)
+shape = SubResource("Dron")
+
+[node name="Dibujo" type="Polygon2D" parent="Dron2" unique_id=1082753074]
+position = Vector2(-378, 6)
+color = Color(0.92, 0.53, 0.75, 1)
+polygon = PackedVector2Array(-14, -12, 14, -12, 14, 12, -14, 12)
+
+[node name="Dron3" type="CharacterBody2D" parent="." unique_id=630477142]
+position = Vector2(525, 174)
+collision_layer = 4
+script = ExtResource("3")
+
+[node name="Forma" type="CollisionShape2D" parent="Dron3" unique_id=1747445507]
+position = Vector2(-299, 22)
+shape = SubResource("Dron")
+
+[node name="Dibujo" type="Polygon2D" parent="Dron3" unique_id=391876797]
+position = Vector2(-299, 22)
+color = Color(0.92, 0.53, 0.75, 1)
+polygon = PackedVector2Array(-14, -12, 14, -12, 14, 12, -14, 12)
+
+[node name="Dron4" type="CharacterBody2D" parent="." unique_id=2075899275]
+position = Vector2(525, 174)
+collision_layer = 4
+script = ExtResource("3")
+
+[node name="Forma" type="CollisionShape2D" parent="Dron4" unique_id=409555958]
+position = Vector2(-92, 7)
+shape = SubResource("Dron")
+
+[node name="Dibujo" type="Polygon2D" parent="Dron4" unique_id=1819905827]
+position = Vector2(-92, 7)
+color = Color(0.92, 0.53, 0.75, 1)
+polygon = PackedVector2Array(-14, -12, 14, -12, 14, 12, -14, 12)
+
 [node name="Jugador" type="CharacterBody2D" parent="." unique_id=263229404]
 position = Vector2(105, 338)
 collision_layer = 2
@@ -224,36 +266,42 @@ offset_left = 28.0
 offset_top = 14.0
 theme_override_font_sizes/font_size = 30
 text = "La esclusa"
+metadata/_edit_use_anchors_ = true
 
 [node name="Instrucciones" type="Label" parent="." unique_id=2023531758]
 offset_left = 28.0
 offset_top = 58.0
 theme_override_font_sizes/font_size = 16
 text = "Recoge las dos baterías y cruza la esclusa. Flechas para moverte, R para reiniciar."
+metadata/_edit_use_anchors_ = true
 
 [node name="Marcador" type="Label" parent="." unique_id=1900007361]
 offset_left = 28.0
 offset_top = 91.0
 theme_override_font_sizes/font_size = 19
 text = "Baterías 0/2     ·     Activaciones 0"
+metadata/_edit_use_anchors_ = true
 
 [node name="RotuloSensor" type="Label" parent="." unique_id=613750148]
 offset_left = 487.0
 offset_top = 331.0
 theme_override_font_sizes/font_size = 16
 text = "SENSOR"
+metadata/_edit_use_anchors_ = true
 
 [node name="RotuloSalida" type="Label" parent="." unique_id=658867733]
 offset_left = 767.0
 offset_top = 278.0
 theme_override_font_sizes/font_size = 16
 text = "SALIDA"
+metadata/_edit_use_anchors_ = true
 
 [node name="Estado" type="Label" parent="." unique_id=211384329]
 offset_left = 32.0
 offset_top = 487.0
 theme_override_font_sizes/font_size = 18
 text = "La puerta está cerrada."
+metadata/_edit_use_anchors_ = true
 
 [connection signal="body_entered" from="Sensor" to="." method="_on_sensor_body_entered"]
 [connection signal="body_entered" from="Salida" to="." method="_on_salida_body_entered"]
